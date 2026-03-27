@@ -41,6 +41,7 @@ q2/
 
 ### Installation
 ```bash
+First you have to download the paper's repo and named it as offical_impl
 cd q2/official_impl
 pip install -r requirements.txt
 cd ..
