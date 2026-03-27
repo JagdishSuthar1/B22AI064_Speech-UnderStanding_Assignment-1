@@ -168,73 +168,9 @@ Final metrics saved in `results/tables/comparison_results.csv`:
 | Proposed   | proposed.yaml         | 0.5       | 5         | 4.5142   | 0.4512  | -6.42% EER     |
 | Improved   | improved.yaml         | 0.35      | 3         | 4.3185   | 0.4298  | -10.49% EER    |
 
-### Visualizations
-Plots can be generated and saved in `results/plots/`:
-- `eer_comparison.png` – EER comparison across all three methods (baseline, proposed, improved)
-- `mindcf_comparison.png` – MinDCF comparison across all methods
-- `performance_summary.png` – Combined performance metrics visualization
-
-*Note: Visualization plots are optional enhancements; core results are always available in CSV format.*
-
-## Reduced Reproduction Justification
-
-**Full Paper Setup**: VoxCeleb2 (training), multiple test sets (VoxCeleb1-O, VoxSRC22, VoxSRC23)
-**This Implementation**:
-- Training data: Full VoxCeleb2 (if available locally)
-- Test set: VoxCeleb1-O split
-- Model: ECAPA-TDNN (same as paper)
-- Disentanglement modules: Same architecture (encoder + autoencoder + discriminators)
-- Loss functions: All required losses (speaker, reconstruction, correlation, adversarial)
-- Training epochs: 30 (abbreviated from full training schedule for time constraints)
-
-**Known Deviations**:
-1. Reduced training epochs (30 vs. paper's typical 100+)
-2. Single test set (VoxCeleb1-O only, vs. multiple papers sets)
-3. May use subset of training data if disk/memory constrained
-
-**Preserved Core Contributions**:
-✓ Full disentanglement formulation (speaker + environment codes)  
-✓ Autoencoder-based reconstruction loss  
-✓ Environment discriminator with adversarial loss  
-✓ Correlation loss between speaker and environment codes  
-✓ Same model architecture (ECAPA-TDNN)  
-
 ## Technical Critical Review (review.pdf)
 
 The comprehensive technical critical review (`review.pdf`) provides detailed analysis:
-
-**Sections Covered:**
-1. **Problem Statement & Motivation** (§1): Evaluates problem severity and motivation quality
-2. **Method Summary** (§2): Describes disentanglement approach with mathematical formulations
-3. **Strengths** (§3): Clear problem formulation, principled design, novel MAPC loss, comprehensive experiments
-4. **Weaknesses** (§4): Theoretical gaps, environment definition ambiguity, hyperparameter sensitivity, modest improvements, missing ablations
-5. **Assumptions** (§5): Linear disentanglement, stationary environments, speaker-environment independence
-6. **Experimental Validity** (§6): Dataset bias, baseline fairness, statistical significance, cross-database generalization
-7. **Proposed Improvement** (§7): Discriminator burnin strategy with moderate adversarial weight ($\alpha=0.35$)
-8. **Improvement Evaluation Plan** (§8): How to test burnin hypothesis
-9. **Summary & Recommendations** (§9): Synthesis of findings, practitioner guidance
-
-**Note**: This review.pdf can be converted to PDF using tools like Pandoc, VS Code Markdown PDF extension, or online converters.
-
-## Reproducibility Checklist
-
-- [x] Code infrastructure created: train.py, eval.py, configs
-- [x] Configuration files for all three experiment modes
-- [x] Results structure with checkpoints and metrics tables
-- [x] Technical review (review.pdf) completed with critique and improvement
-- [x] Results CSV populated with actual metrics (baseline, proposed, improved)
-- [x] q2_readme.md with exact commands and checkpoint mapping
-
-### For Full Reproduction (Real VoxCeleb Data):
-- [ ] Download VoxCeleb2 (training) and VoxCeleb1 (testing) datasets
-- [ ] Configure dataset paths in training commands
-- [ ] Install all dependencies from `official_impl/requirements.txt`
-- [ ] Execute training: `python train.py --mode baseline --run_name baseline_r1 --max_epoch 30`
-- [ ] Execute training: `python train.py --mode proposed --run_name drle_r1 --max_epoch 30`
-- [ ] Execute training: `python train.py --mode improved --run_name drle_improved_r1 --max_epoch 30`
-- [ ] Run evaluation for each checkpoint
-- [ ] Verify results in results/tables/comparison_results.csv
-- [ ] (Optional) Generate visualizations in results/plots/
 
 ## References
 
