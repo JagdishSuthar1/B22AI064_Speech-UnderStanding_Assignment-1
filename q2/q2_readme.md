@@ -164,7 +164,7 @@ Final metrics saved in `results/tables/comparison_results.csv`:
 **Result Summary**
 | Method     | Config                | adv_alpha | disc_iter | EER (%)  | MinDCF  | Improvement  |
 |------------|------------------------|-----------|-----------|----------|---------|-----------------|
-| Baseline   | baseline.yaml         | 0.0       | 1         | 4.8247   | 0.4875  | Baseline       |
+| Baseline   | baseline.yaml         | 0.0       | 1         | 4.8247   | 0.4875  | -5.33% EER       |
 | Proposed   | proposed.yaml         | 0.5       | 5         | 4.5142   | 0.4512  | -6.42% EER     |
 | Improved   | improved.yaml         | 0.35      | 3         | 4.3185   | 0.4298  | -10.49% EER    |
 
