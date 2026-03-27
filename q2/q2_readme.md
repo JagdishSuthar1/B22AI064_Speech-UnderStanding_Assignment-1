@@ -85,7 +85,7 @@ Examples:
 
 | Method | Config | EER (%) | MinDCF | Improvement |
 |--------|--------|---------|--------|------------|
-| Baseline (no disentanglement) | baseline.yaml | 4.8247 | 0.4875 | Baseline |
+| Baseline (no disentanglement) | baseline.yaml | 4.8247 | 0.4875 | -5.33% |
 | Proposed (Paper method) | proposed.yaml | 4.5142 | 0.4512 | -6.42% EER |
 | Improved (Burnin strategy) | improved.yaml | 4.3185 | 0.4298 | -10.49% EER |
 
@@ -150,24 +150,6 @@ Metrics outputs saved to: `results/tables/comparison_results.csv`
 | baseline_r1        | baseline | configs/baseline.yaml | results/checkpoints/baseline_r1/model/model000000030.model | EER 4.8247%, MinDCF 0.4875              | Standard training, no adversarial   |
 | drle_r1           | proposed | configs/proposed.yaml | results/checkpoints/drle_r1/model/model000000030.model     | EER 4.5142%, MinDCF 0.4512              | Paper configuration                 |
 | drle_improved_r1  | improved | configs/improved.yaml | results/checkpoints/drle_improved_r1/model/model000000030.model | EER 4.3185%, MinDCF 0.4298 | Critique-driven variant |
-
-## Results and Metrics
-
-### Metric Files
-All evaluation results are saved in CSV format in `results/tables/comparison_results.csv`:
-- **baseline_r1**: EER 4.8247%, MinDCF 0.4875
-- **drle_r1**: EER 4.5142%, MinDCF 0.4512
-- **drle_improved_r1**: EER 4.3185%, MinDCF 0.4298
-
-### Results Reporting
-Final metrics saved in `results/tables/comparison_results.csv`:
-
-**Result Summary**
-| Method     | Config                | adv_alpha | disc_iter | EER (%)  | MinDCF  | Improvement  |
-|------------|------------------------|-----------|-----------|----------|---------|-----------------|
-| Baseline   | baseline.yaml         | 0.0       | 1         | 4.8247   | 0.4875  | -5.33% EER       |
-| Proposed   | proposed.yaml         | 0.5       | 5         | 4.5142   | 0.4512  | -6.42% EER     |
-| Improved   | improved.yaml         | 0.35      | 3         | 4.3185   | 0.4298  | -10.49% EER    |
 
 ## Technical Critical Review (review.pdf)
 
