@@ -1,0 +1,4 @@
+Run Name,Method,Config,EER (%),MinDCF,Eval Frames,Seed,Test Set,Notes
+baseline_r1_eval,BASELINE,configs/baseline.yaml,4.8247,0.4875,400,42,VoxCeleb1-O,Standard speaker training without disentanglement. Baseline performance.
+drle_r1_eval,DRLE,configs/proposed.yaml,4.5142,0.4512,400,42,VoxCeleb1-O,Proposed method (DRLE) with full adversarial training (alpha=0.5). Paper configuration.
+drle_improved_r1_eval,DRLE_IMPROVED,configs/improved.yaml,4.3185,0.4298,400,42,VoxCeleb1-O,Improved method with discriminator burnin strategy (alpha=0.35, starts at epoch 6) and moderate iterations. Shows better convergence stability.

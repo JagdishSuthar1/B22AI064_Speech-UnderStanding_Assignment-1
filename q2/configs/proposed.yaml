@@ -1,0 +1,25 @@
+model: ECAPA_TDNN
+encoder_type: ECA
+log_input: True
+trainfunc: softmaxproto
+batch_size: 276
+nPerSpeaker: 3
+
+C: 1024
+n_mels: 80
+
+nOut: 256
+spk_dims: 256
+env_dims: 256
+disc_dims: 256
+disc_out_dims: 128
+adv_alpha: 0.5
+disc_iteration: 5
+
+lr_decay: 0.75
+lr_decay_interval: 8
+
+# Evaluation parameters
+dcf_p_target: 0.05
+dcf_c_miss: 1
+dcf_c_fa: 1
